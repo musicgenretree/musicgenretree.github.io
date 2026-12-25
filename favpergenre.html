@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>Chart Maker</title>
+<style>
+body {font-family: Arial, Helvetica, sans-serif;}
+.modal { display: none; position: fixed; z-index: 1; padding-top: 100px; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgb(0,0,0); background-color: rgba(0,0,0,0.4); }
+.modal-content { background-color: #fefefe; margin: auto; padding: 20px; border: 1px solid #888; width: 80%; }
+.close { color: #aaaaaa; float: right; font-size: 28px; font-weight: bold; }
+.close:hover,
+.close:focus { color: #000; text-decoration: none; cursor: pointer; }
+table td, table td * {
+    vertical-align: top;
+}
+</style>
+</head>
+<body onload="draw();">
+<div id="myModal2" class="modal">
+  <div class="modal-content">
+    <span class="close" id="closeModal2">&times;</span>
+    <div style="height:360px;width:100%;overflow:auto;">
+	<p>Writing down your RYM username will open a page with your favorite recordings from a category whenever you click on such a category ("Advanced" chart only). </p>
+	<!--<table>
+	<tr><td>-->
+	<table>
+	  <tr>
+	    <td><h3>Regular Options</h3></td>
+	  </tr>
+	  <tr>
+	    <td>RYM Username</td>
+	    <td><input type="text" id="myUser"></td>
+	    <td><button id="myUserChange">Okay</button></span></td>
+	    <td><span id="confirm"></td>
+	  </tr>
+	  <!--<tr>
+	    <td>Saved Charts</td>
+	    <td>
+	    	<select id="savedCharts">
+	    		<option value="chart_1">1</option>
+	    		<option value="chart_2">2</option>
+	    	</select>
+	    </td>
+	  </tr>-->
+	  <tr>
+	    <td>Export</td>
+	    <td><button id="myExport">Export</button></td>
+	    <td></td>
+	  </tr>
+	  <tr>
+	    <td>Import</td>
+	    <td><textarea rows="2" id="myFile" placeholder="Paste contents of exported file here"></textarea></td>
+	    <td><button id="myImport">Submit</button></td>
+	    <td></td>
+	  </tr>
+	  <tr>
+	    <td>Reset Chart</td>
+	    <td><button id="myReset">Reset Chart</button></td>
+	    <td></td>
+	  </tr>
+	  <tr>
+	    <td>Theme</td>
+	    <td>
+	    	<select id="selectTheme">
+	    		<option value="light">Light</option>
+	    		<option value="dark">Dark</option>
+	    	</select>
+	    </td>
+	  </tr>
+	  <tr>
+	    <td>Chart Type</td>
+	    <td>
+	    	<select id="myChartType">
+	    		<option value="favpergenre">Favorite Per Genre (Advanced)</option>
+	    		<option value="favpergenre2">Favorite Per Genre (Medium)</option>
+	    		<option value="regular">Custom Mode</option>
+	    	</select>
+	    </td>
+	  </tr>
+	<!--
+	</table>
+	</td><td>
+	<table>
+	-->
+	  <tr>
+	    <td><h3>Custom Mode Options</h3></td>
+	  </tr>
+	  <tr>
+	    <td>Title</td>
+	    <td><input id="selectTitle" type="text"></td>
+	  </tr>
+	  <tr>
+	    <td>Text Placement</td>
+	    <td>
+	    	<select id="myTextPlacement">
+	    		<option value="below">Below Album Art</option>
+	    		<option value="side">Side of the Chart</option>
+	    		<option value="notext">No Text</option>
+	    	</select>
+	    </td>
+	  </tr>
+	  <tr>
+	    <td>Columns</td>
+	    <td><input id="selectCols" type="number" min="1" max="20" value="15"></td>
+	  </tr>
+	  <tr>
+	    <td>Rows</td>
+	    <td><input id="selectRows" type="number" min="1" max="20" value="6"></td>
+	  </tr>
+	  <tr>
+	    <td>Art Width</td>
+	    <td><input id="selectWidth" type="number" min="0" max="1000" value="120"></td>
+	  </tr>
+	  <tr>
+	    <td>Between Space</td>
+	    <td><input id="selectBetween" type="number" min="0" max="1000" value="100"></td>
+	  </tr>
+	  <tr>
+	    <td>Left Pad</td>
+	    <td><input id="selectLeftPad" type="number" min="0" max="1000" value="100"></td>
+	  </tr>
+	  <tr>
+	    <td>Right Pad</td>
+	    <td><input id="selectRightPad" type="number" min="0" max="1000" value="100"></td>
+	  </tr>
+	  <tr>
+	    <td>Top Pad</td>
+	    <td><input id="selectTopPad" type="number" min="0" max="1000" value="100"></td>
+	  </tr>
+	  <tr>
+	    <td>Bottom Pad</td>
+	    <td><input id="selectBottomPad" type="number" min="0" max="1000" value="100"></td>
+	  </tr>
+	  <tr>
+	    <td>Reset Customization</td>
+	    <td><button id="customizationReset">Reset Customization</button></td>
+	  </tr>
+	</table>
+	<!--</td></tr>
+	</table>-->
+	</div>
+  </div>
+</div>
+<div id="myModal" class="modal">
+  <div class="modal-content">
+    <span class="close" id="closeModal">&times;</span>
+	<table>
+	  <tr>
+	    <td></td>
+	    <td>All fields are optional</td>
+	  </tr>
+	  <tr>
+	    <td>Album Art URL</td>
+	    <td><input type="text" size="100" id="myNewImg"></td>
+	  </tr>
+	  <tr>
+	    <td>Arist Name</td>
+	    <td><input type="text" size="100" id="myNewArtist"></td>
+	  </tr>
+	  <tr>
+	    <td>Record Name</td>
+	    <td><input type="text" size="100" id="myNewAlbum"></td>
+	  </tr>
+	  <tr>
+	  	<td>
+	    <td><button id="myAlbumChange">Okay</button><br><br><span id="myLink"></span></td>
+	  </tr>
+	</table>
+  </div>
+</div>
+<h1>Chart Maker</h1>
+<p>
+Your progress gets saved automatically. <br>
+To place an album simply click on the album art for each category. <br>
+Dragging an image from one category to another will swap the recordings. <br>
+Click the "Show Options" button to access various templates and a customizable mode. <br>
+</p>
+<button id="showModal2">Show Options</button> <button id="downloadButton">Download Image</button>
+<br>
+<!--<input type="text" id="newChartName" placeholder="new chart name here"> <button id="saveChartButton">Save Chart</button><br> -->
+<br>
+<canvas id="canvas" width="1000" height="1000"></canvas>
+</body>
+<script type="text/javascript" src="chartmaker.js" charset="utf-8"></script>
+</html>
